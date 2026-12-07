@@ -28,7 +28,15 @@ export function getCookie(req: Request, name: string): string | undefined {
 
 export function allowedOrigins(): Set<string> {
   const origins = new Set<string>();
-  for (const raw of [process.env.FRONTEND_URL, process.env.APP_URL, "http://localhost:3000", "http://127.0.0.1:3000"]) {
+  for (const raw of [
+    process.env.FRONTEND_URL,
+    process.env.APP_URL,
+    process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined,
+    process.env.VERCEL_BRANCH_URL ? `https://${process.env.VERCEL_BRANCH_URL}` : undefined,
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined,
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+  ]) {
     if (!raw) continue;
     try {
       origins.add(new URL(raw).origin);

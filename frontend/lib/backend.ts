@@ -1,7 +1,9 @@
 import { cookies } from "next/headers";
 import type { AddressView, AdminMetrics, CategoryView, OrderView, ProductView, UserView } from "./types";
 
-const backendOrigin = process.env.BACKEND_URL || "http://localhost:4000";
+function getBackendOrigin(): string {
+  return process.env.BACKEND_URL || "http://localhost:4000";
+}
 
 export class BackendApiError extends Error {
   constructor(readonly status: number, message: string) {
@@ -25,7 +27,8 @@ export async function backendFetch<T>(path: string, init: RequestInit = {}): Pro
   if (cookie && !headers.has("cookie")) headers.set("cookie", cookie);
   if (init.body && !headers.has("content-type")) headers.set("content-type", "application/json");
 
-  const response = await fetch(`${backendOrigin}${path}`, {
+  const url = new URL(path, getBackendOrigin());
+  const response = await fetch(url, {
     ...init,
     headers,
     cache: "no-store",
