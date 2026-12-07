@@ -1,0 +1,82 @@
+{
+  "skills": {
+    "auth-authorization": {
+      "commit": "563e0b30455c5bcec988606d43daaefb3e7707e4",
+      "computedHash": "af8414973c31d870455354fdb05491874ca41e15d6613a862f9953404279144c",
+      "skillPath": "skills/02-fullstack-backend/auth-authorization/SKILL.md",
+      "source": "manish1803/nextjs-fullstack-skills",
+      "sourceType": "github"
+    },
+    "design-motion-principles": {
+      "commit": "4a9ca879f24a361f4dca4174fe2da0f67b5ddee3",
+      "computedHash": "afbcdb7fd0afa5cd5aaa43e4766e7326067f2ee45901e35aef912243259d0735",
+      "skillPath": "skills/design-motion-principles/SKILL.md",
+      "source": "kylezantos/design-motion-principles",
+      "sourceType": "github"
+    },
+    "frontend-design": {
+      "commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "source": "anthropics/skills",
+      "sourceType": "github"
+    },
+    "migrate-radix-to-base": {
+      "commit": "e4734c7c1a09272e5fad0713cee2b35979eedad4",
+      "computedHash": "7644de21e9aa533904def58c30f809ae6574c3cabc6396ab8b03dee751e8ffbe",
+      "skillPath": "skills/migrate-radix-to-base/SKILL.md",
+      "source": "shadcn-ui/ui",
+      "sourceType": "github"
+    },
+    "motion-design": {
+      "commit": "d77a9fc8cb371cab1ba5420df5bfd232cd14c9bb",
+      "computedHash": "be5bc38a720ec04b0c78ebf33b30e2bc8fde2d0cb3c5d4f37d383059d341802f",
+      "skillPath": "skills/motion-design/SKILL.md",
+      "source": "LottieFiles/motion-design-skill",
+      "sourceType": "github"
+    },
+    "nextjs-app-architecture": {
+      "commit": "84842f3c66da70462f36753603db86a347dfb83c",
+      "computedHash": "74dc522abd065c6cddee2923f9148a1d6edf7d309f743b9c4d02b5a7cc50af4f",
+      "skillPath": "SKILL.md",
+      "source": "aurorascharff/nextjs-app-architecture-skill",
+      "sourceType": "github"
+    },
+    "rest-api-integration": {
+      "commit": "563e0b30455c5bcec988606d43daaefb3e7707e4",
+      "computedHash": "d0cadc99879f6787fa752f43faff79a341a71be8140a42b535cb9dc8a616df8e",
+      "skillPath": "skills/02-fullstack-backend/rest-api-integration/SKILL.md",
+      "source": "manish1803/nextjs-fullstack-skills",
+      "sourceType": "github"
+    },
+    "shadcn": {
+      "commit": "e4734c7c1a09272e5fad0713cee2b35979eedad4",
+      "computedHash": "4dee4ec2edcaf15a52f1a9288e35695376dfebc601a942277a96fa4eb40f1ef9",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "source": "shadcn-ui/ui",
+      "sourceType": "github"
+    },
+    "tailwind-best-practices": {
+      "commit": "61fe3133a4c9618f8076f9fe66df6f3ea971d895",
+      "computedHash": "3804df51ba1b02b2dfa0a2285bcc45f3b1664f1e57f2791db77a29537e24302c",
+      "skillPath": "skills/tailwind-best-practices/SKILL.md",
+      "source": "ofershap/tailwind-best-practices",
+      "sourceType": "github"
+    },
+    "vercel-react-best-practices": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

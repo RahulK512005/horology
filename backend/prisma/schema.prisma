@@ -1,0 +1,277 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  ADMIN
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(CUSTOMER)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  accounts    Account[]
+  sessions    Session[]
+  resetTokens PasswordResetToken[]
+  addresses   Address[]
+  cart        Cart?
+  wishlist    Wishlist?
+  orders      Order[]
+  payments    Payment[]
+  reviews     Review[]
+}
+
+// External identity links are separate from password credentials and sessions.
+model Account {
+  id                String @id @default(uuid())
+  userId            String
+  provider          String
+  providerAccountId String
+  createdAt         DateTime @default(now())
+  user              User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@unique([provider, providerAccountId])
+  @@index([userId])
+}
+
+model Session {
+  id        String @id @default(uuid())
+  userId    String
+  tokenHash String @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model PasswordResetToken {
+  id        String @id @default(uuid())
+  userId    String
+  tokenHash String @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
+
+model Address {
+  id         String @id @default(uuid())
+  userId     String
+  name       String
+  phone      String
+  line1      String
+  line2      String @default("")
+  city       String
+  state      String
+  postalCode String
+  country    String @default("IN")
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  user       User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  @@index([userId])
+}
+
+model Category {
+  id        String @id @default(uuid())
+  slug      String @unique
+  name      String @unique
+  products  Product[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Product {
+  id              String @id @default(uuid())
+  slug            String @unique
+  name            String
+  brand           String @default("HOROLOGY")
+  categoryId      String
+  audience        String
+  description     String
+  price           Int
+  discountPrice   Int?
+  movement        String
+  caseMaterial    String
+  caseDiameter    Int
+  strapMaterial   String
+  dialColor       String
+  waterResistance String
+  stock           Int
+  rating          Float @default(0)
+  featured        Boolean @default(false)
+  newArrival      Boolean @default(false)
+  active          Boolean @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  category        Category @relation(fields: [categoryId], references: [id])
+  images          ProductImage[]
+  reviews         Review[]
+  cartItems       CartItem[]
+  wishlistItems   WishlistItem[]
+  orderItems      OrderItem[]
+  @@index([active, categoryId])
+  @@index([audience])
+}
+
+model ProductImage {
+  id        String @id @default(uuid())
+  productId String
+  url       String
+  alt       String
+  position  Int @default(0)
+  createdAt DateTime @default(now())
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  @@index([productId, position])
+}
+
+model Review {
+  id        String @id @default(uuid())
+  productId String
+  userId    String?
+  author    String
+  rating    Int
+  body      String
+  approved  Boolean @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user      User? @relation(fields: [userId], references: [id], onDelete: SetNull)
+  @@index([productId, approved])
+}
+
+model Cart {
+  id        String @id @default(uuid())
+  userId    String @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     CartItem[]
+  imports   CartImport[]
+}
+
+// A guest cart can be imported once even if the browser repeats its request.
+model CartImport {
+  cartId    String
+  mergeId   String
+  createdAt DateTime @default(now())
+  cart      Cart @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  @@id([cartId, mergeId])
+}
+
+model CartItem {
+  id        String @id @default(uuid())
+  cartId    String
+  productId String
+  quantity  Int
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  cart      Cart @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  @@unique([cartId, productId])
+}
+
+model Wishlist {
+  id        String @id @default(uuid())
+  userId    String @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items     WishlistItem[]
+}
+
+model WishlistItem {
+  id         String @id @default(uuid())
+  wishlistId String
+  productId  String
+  createdAt  DateTime @default(now())
+  wishlist   Wishlist @relation(fields: [wishlistId], references: [id], onDelete: Cascade)
+  product    Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  @@unique([wishlistId, productId])
+}
+
+model Coupon {
+  id        String @id @default(uuid())
+  code      String @unique
+  percent   Int
+  active    Boolean @default(true)
+  expiresAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// A signed payment attempt owns a server-calculated price/address snapshot.
+// The customer order itself is inserted only after confirmed capture.
+model Payment {
+  id                String @id @default(uuid())
+  userId            String
+  orderId           String? @unique
+  providerOrderId   String? @unique
+  providerPaymentId String? @unique
+  status            String @default("CREATING")
+  amount            Int
+  snapshot          Json
+  expiresAt         DateTime
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  user              User @relation(fields: [userId], references: [id])
+  order             Order? @relation(fields: [orderId], references: [id])
+  @@index([status, expiresAt])
+  @@index([userId])
+}
+
+model Order {
+  id        String @id @default(uuid())
+  userId    String
+  status    String @default("CONFIRMED")
+  subtotal  Int
+  discount  Int
+  shipping  Int
+  total     Int
+  address   Json
+  delivery  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User @relation(fields: [userId], references: [id])
+  items     OrderItem[]
+  payment   Payment?
+  @@index([userId, createdAt])
+}
+
+model OrderItem {
+  id        String @id @default(uuid())
+  orderId   String
+  productId String
+  name      String
+  price     Int
+  quantity  Int
+  order     Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id])
+  @@index([orderId])
+}
+
+model NewsletterSubscriber {
+  id        String @id @default(uuid())
+  email     String @unique
+  createdAt DateTime @default(now())
+}
+
+model ContactMessage {
+  id        String @id @default(uuid())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now())
+}
+
